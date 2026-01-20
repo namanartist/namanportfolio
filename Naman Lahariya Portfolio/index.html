@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naman Lahariya | Portfolio</title>
+    <!-- Tailwind CSS for rapid modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --card: rgba(17, 24, 39, 0.7);
+            --accent: #d6ff3f;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --border: rgba(214, 255, 63, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg: #f9fafb;
+            --card: rgba(255, 255, 255, 0.8);
+            --accent: #111827;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --border: rgba(17, 24, 39, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            transition: background-color 0.5s ease;
+            cursor: default;
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* 3D Lift & Perspective Effect */
+        .card-lift:hover {
+            transform: translateY(-10px) scale(1.02) rotateX(2deg) rotateY(-1deg);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px -12px rgba(214, 255, 63, 0.15);
+        }
+
+        /* Interactive Click Burst */
+        .click-burst {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            animation: burst 0.6s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(15); opacity: 0; }
+        }
+
+        /* Hero Text Gradient */
+        .hero-title {
+            background: linear-gradient(to right, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        /* Section Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Print styles to only show the resume */
+        @media print {
+            nav, footer, section:not(#resume-preview), #theme-toggle, .no-print {
+                display: none !important;
+            }
+            body { background-color: white !important; color: black !important; }
+            #resume-preview {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            @page { margin: 1cm; }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 glass border-b px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-[#d6ff3f] rounded flex items-center justify-center font-black text-black">N</div>
+        <span class="font-bold tracking-tight hidden sm:block">NAMAN LAHARIYA</span>
+    </div>
+    <div class="flex items-center gap-4 sm:gap-8 text-sm font-medium">
+        <a href="#work" class="hover:text-[#d6ff3f] transition-colors">WORK</a>
+        <a href="#projects" class="hover:text-[#d6ff3f] transition-colors">PROJECTS</a>
+        <a href="#resume-preview" class="bg-[#d6ff3f] text-black px-4 py-1.5 rounded-full font-bold hover:opacity-90 transition-all">RESUME</a>
+        <button id="theme-toggle" class="p-2 glass rounded-full hover:border-[#d6ff3f] transition-all">🌙</button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20">
+    <div class="inline-block px-4 py-1.5 glass rounded-full text-[10px] sm:text-xs font-bold tracking-widest text-[#d6ff3f] mb-6 reveal">
+        MATHEMATICS & COMPUTING @ MITS
+    </div>
+    <h1 class="text-6xl sm:text-8xl md:text-9xl hero-title leading-none mb-8 reveal">
+        NAMAN<br>LAHARIYA
+    </h1>
+    <p class="max-w-xl text-secondary text-lg sm:text-xl mb-10 reveal">
+        Bridging the gap between complex mathematical modeling and modern software solutions.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 reveal">
+        <a href="mailto:namanalahariya@gmail.com" class="bg-[#d6ff3f] text-black px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 active:scale-95 transition-all">
+            Let's Talk
+        </a>
+        <a href="https://github.com/namanartist" target="_blank" class="glass px-8 py-4 rounded-xl font-bold text-lg hover:border-[#d6ff3f] transition-all">
+            GitHub Profile
+        </a>
+    </div>
+</section>
+
+<!-- Bento Grid Section -->
+<section id="work" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Experience Card -->
+        <div class="md:col-span-2 glass rounded-3xl p-8 card-lift reveal">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-2xl font-bold">Experience</h2>
+                <span class="text-[#d6ff3f] text-xs font-black tracking-widest">JOURNEY</span>
+            </div>
+            <div class="space-y-8">
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <h3 class="font-bold text-lg">Campus Ambassador Internship</h3>
+                        <p class="text-secondary">INTERNSHALA • Virtual</p>
+                    </div>
+                    <span class="text-xs font-bold text-secondary">JAN 2026 — PRESENT</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                        <h3 class="font-bold text-lg">Digital Marketing Internship</h3>
+                        <p class="text-secondary">Corizo Edutech Pvt. Ltd. • Virtual</p>
+                    </div>
+                    <span class="text-xs font-bold text-secondary">SEP 2025 — NOV 2025</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Card -->
+        <div class="glass rounded-3xl p-8 card-lift reveal">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Technical Skills</h2>
+                <p class="text-secondary text-sm">Primary Tech Stack</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">C++</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">JavaScript</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">Node.js</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">Java</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">HTML/CSS</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">Applied Calculus</span>
+                <span class="px-3 py-1.5 glass rounded-lg text-xs font-bold">Optimization</span>
+            </div>
+        </div>
+
+        <!-- Training History -->
+        <div class="glass rounded-3xl p-8 card-lift reveal">
+            <h2 class="text-2xl font-bold mb-6">Trainings</h2>
+            <div class="space-y-6 text-sm">
+                <div class="border-l-2 border-[#d6ff3f] pl-4">
+                    <p class="font-bold">JavaScript</p>
+                    <p class="text-secondary">Scaler Topics • Dec 2025 - Present</p>
+                </div>
+                <div class="border-l-2 border-[#d6ff3f] pl-4">
+                    <p class="font-bold">Java</p>
+                    <p class="text-secondary">Scaler Topics • Nov 2025 - Present</p>
+                </div>
+                <div class="border-l-2 border-[#d6ff3f] pl-4">
+                    <p class="font-bold">Node.js</p>
+                    <p class="text-secondary">Scaler Topics • Dec 2025 - Present</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Header -->
+        <div id="projects" class="md:col-span-2 glass rounded-3xl p-10 flex flex-col justify-center reveal">
+            <h2 class="text-5xl sm:text-7xl font-black mb-4">SELECTED<br><span class="text-[#d6ff3f]">PROJECTS</span></h2>
+            <p class="text-secondary max-w-lg">Transforming theoretical mathematics into functional, high-impact digital applications.</p>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="md:col-span-2 glass rounded-3xl p-8 card-lift reveal">
+            <div class="flex flex-col h-full">
+                <div class="mb-6">
+                    <h3 class="text-3xl font-bold mb-3">CleanUp App</h3>
+                    <p class="text-secondary text-sm mb-6">SIH Team MacHack Project • Smart Waste Management</p>
+                    <p class="text-secondary text-sm leading-relaxed mb-6">
+                        Developed an AI-powered smart waste management application featuring waste classification, real-time tracking, and automated digital challan generation. Implemented a reward-based Green Points ecosystem to encourage participation.
+                    </p>
+                </div>
+                <a href="https://clean-up-eea39809.base44.app/" target="_blank" class="mt-auto inline-flex items-center gap-2 text-[#d6ff3f] font-bold hover:underline">
+                    Live App ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass rounded-3xl p-8 card-lift reveal">
+            <div class="flex flex-col h-full">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold mb-3">Tank Optimization</h3>
+                    <p class="text-secondary text-sm mb-4">Applied Calculus • 2025</p>
+                    <p class="text-secondary text-xs leading-relaxed mb-6">
+                        Used differential calculus to mathematically minimize surface area usage in industrial tank designs while maintaining required volume, achieving theoretical material efficiency.
+                    </p>
+                </div>
+                <a href="https://drive.google.com/file/d/14Uy3gxO3UKVFWD2vjh7aPZDBr6UJwFtd/view?usp=drivesdk" target="_blank" class="mt-auto inline-flex items-center gap-2 text-[#d6ff3f] font-bold hover:underline">
+                    Case Study ↗
+                </a>
+            </div>
+        </div>
+
+        <!-- Education Card -->
+        <div class="md:col-span-3 glass rounded-3xl p-8 card-lift reveal">
+            <div class="flex justify-between items-start mb-8">
+                <h2 class="text-2xl font-bold">Academic Journey</h2>
+                <span class="text-[#d6ff3f] text-xs font-black tracking-widest">EDUCATION</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="font-bold text-lg">B.Tech, Mathematics & Computing</h4>
+                    <p class="text-secondary text-sm mb-1">MITS Gwalior</p>
+                    <p class="text-[#d6ff3f] text-xs font-bold">2025 — 2029</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg">Senior Secondary (XII), MPBSE</h4>
+                    <p class="text-secondary text-sm mb-1">Bright Convent Hr. Sec. School</p>
+                    <p class="text-[#d6ff3f] text-xs font-bold">2025 • 68.00%</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg">Secondary (X), CBSE</h4>
+                    <p class="text-secondary text-sm mb-1">The Radient Higher Secondary School</p>
+                    <p class="text-[#d6ff3f] text-xs font-bold">2023 • 71.00%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Professional Resume Section (Printable) -->
+<section id="resume-preview" class="max-w-4xl mx-auto px-6 py-24 reveal">
+    <div class="bg-white text-black p-10 sm:p-16 rounded-3xl shadow-2xl">
+        <div class="flex justify-between items-center no-print mb-8">
+            <h2 class="text-2xl font-black text-gray-800">Printable Preview</h2>
+            <button onclick="window.print()" class="bg-black text-white px-6 py-2 rounded-xl font-bold flex items-center gap-2 hover:opacity-80">
+                Download PDF 🖨️
+            </button>
+        </div>
+
+        <header class="text-center border-b-2 border-black pb-8 mb-8">
+            <h1 class="text-4xl font-black uppercase tracking-tighter">Naman Lahariya</h1>
+            <p class="text-sm font-bold mt-2">namanalahariya@gmail.com | +91 91744 27447 | Gwalior</p>
+        </header>
+
+        <div class="space-y-8">
+            <section>
+                <h3 class="font-black text-lg border-l-4 border-black pl-3 mb-4 uppercase">Career Objective</h3>
+                <p class="text-sm leading-relaxed text-justify">
+                    To begin my career in a reputable organization where I can learn, grow, and contribute positively through hard work, adaptability, and a commitment to achieving excellence in every task.
+                </p>
+            </section>
+
+            <section>
+                <h3 class="font-black text-lg border-l-4 border-black pl-3 mb-4 uppercase">Work Experience</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between font-bold text-sm">
+                            <span>Campus Ambassador Internship — INTERNSHALA</span>
+                            <span>Jan 2026 – Present</span>
+                        </div>
+                        <p class="text-xs italic">Virtual</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold text-sm">
+                            <span>Digital Marketing Internship — Corizo Edutech Pvt. Ltd.</span>
+                            <span>Sep 2025 – Nov 2025</span>
+                        </div>
+                        <p class="text-xs italic">Virtual</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="font-black text-lg border-l-4 border-black pl-3 mb-4 uppercase">Technical Projects</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between font-bold text-sm mb-1">
+                            <span>Optimization of Tank Material Usage (Calculus)</span>
+                            <span>Jul 2025 – Dec 2025</span>
+                        </div>
+                        <p class="text-xs text-justify">Applied differential calculus to optimize tank dimensions, minimizing material usage while maintaining volume. Developed mathematical models for cost-efficient designs.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold text-sm mb-1">
+                            <span>CleanUp App (SIH Team MacHack)</span>
+                            <span>Sep 2025</span>
+                        </div>
+                        <p class="text-xs text-justify">Developed an AI-powered smart waste management application featuring waste classification, real-time tracking, and automated digital challan generation. Reward-based system integration.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="font-black text-lg border-l-4 border-black pl-3 mb-4 uppercase">Education</h3>
+                <div class="grid grid-cols-1 gap-4 text-xs">
+                    <div class="flex justify-between">
+                        <span><b>B.Tech, Mathematics & Computing</b> — MITS Gwalior</span>
+                        <span>2025 – 2029</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span><b>XII (MPBSE), Science</b> — Bright Convent School (68.00%)</span>
+                        <span>2025</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span><b>X (CBSE)</b> — The Radient Higher Secondary School (71.00%)</span>
+                        <span>2023</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="font-black text-lg border-l-4 border-black pl-3 mb-4 uppercase">Skills & Certifications</h3>
+                <p class="text-sm"><b>Skills:</b> C++ Programming, HTML, CSS, JavaScript, Java, Node.js.</p>
+                <p class="text-sm"><b>Certifications:</b> JavaScript, Java, Node.js (Scaler Topics).</p>
+            </section>
+        </div>
+    </div>
+</section>
+
+<footer class="py-12 border-t border-gray-800 text-center text-secondary text-sm">
+    <p>© 2026 Naman Lahariya. Engineered with Logic & Code.</p>
+</footer>
+
+<script>
+    // Click Burst Animation
+    window.addEventListener('mousedown', (e) => {
+        const burst = document.createElement('div');
+        burst.className = 'click-burst';
+        burst.style.left = `${e.pageX}px`;
+        burst.style.top = `${e.pageY}px`;
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 600);
+    });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    themeToggle.addEventListener('click', () => {
+        const isLight = body.getAttribute('data-theme') === 'light';
+        body.setAttribute('data-theme', isLight ? 'dark' : 'light');
+        themeToggle.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    // Scroll Reveal Logic
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Initial Theme Check
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        body.setAttribute('data-theme', 'light');
+        themeToggle.textContent = '🌙';
+    }
+
+    // Active Link Sync
+    window.addEventListener('scroll', () => {
+        const sections = ['work', 'projects', 'resume-preview'];
+        let current = "";
+        sections.forEach(id => {
+            const section = document.getElementById(id);
+            if (section && pageYOffset >= section.offsetTop - 200) {
+                current = id;
+            }
+        });
+        document.querySelectorAll('nav a').forEach(a => {
+            a.classList.remove('active', 'text-[#d6ff3f]');
+            if (a.getAttribute('href') === `#${current}`) {
+                a.classList.add('text-[#d6ff3f]');
+            }
+        });
+    });
+</script>
+</body>
+</html>
